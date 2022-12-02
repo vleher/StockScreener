@@ -1,0 +1,89 @@
+<!--
+  ~  Copyright 2020 viswadas leher <vleher@gmail.com>.
+  ~
+  ~  Licensed under the Apache License, Version 2.0 (the "License");
+  ~  you may not use this file except in compliance with the License.
+  ~  You may obtain a copy of the License at
+  ~
+  ~       http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~  Unless required by applicable law or agreed to in writing, software
+  ~  distributed under the License is distributed on an "AS IS" BASIS,
+  ~  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~  See the License for the specific language governing permissions and
+  ~  limitations under the License.
+  ~
+  -->
+
+<div ng-controller="ANNController as ann">
+  <div style="font-size: 1.2em; font-weight: bold;">Total ROI : {{ann.totalRoi| number :4}} : {{ann.maxRoi| number :4}}
+    ({{ann.totalRoi / ann.maxRoi | number:4}})
+  </div>
+  <div ng-repeat="r in ann.result" style="border: 3px antiquewhite; float: left; clear: both; width: 99%">
+    <div style="margin: 1em 2em">
+      <span style="font-size: 1.3em; font-weight: bold; margin-right: 3em">{{r.predictionDate.month}}-{{r.predictionDate.day}}
+        -{{r.predictionDate.year}}</span>
+      <span style="font-size: 1.1em; font-weight: bold"> ROI: </span>
+      <span ng-class="{green: r.roi > '1.0'}" ng-init="ann.totalRoi = ann.totalRoi + r.roi;"
+            style="font-size: 1.1em; font-weight: bold; margin-right: 2em">{{r.roi | number :4}}</span>
+      <span ng-init="ann.maxRoi = ann.maxRoi + r.maxRoi" style="font-size: 1.1em; font-weight: bold; margin-right: 2em"> MAX ROI:
+        {{r.maxRoi | number :4}}</span>
+      <span style="font-size: 1.1em; font-weight: bold">MATCH: {{r.match}}</span>
+    </div>
+    <div ng-controller="MenuController as mc">
+      <table class="div-table" style="border: 2px solid antiquewhite; float:left; clear:both; margin: 0.5em 1em;">
+        <thead class="div-table-row-header">
+        <tr>
+          <th class="div-table-col">Ticker</th>
+          <th class="div-table-col">Updated</th>
+          <th class="div-table-col">Predicted</th>
+          <th class="div-table-col">Actual</th>
+          <th class="div-table-col">End Price (Prev)</th>
+          <th class="div-table-col">End Price (Curr)</th>
+        </tr>
+        </thead>
+        <tbody class="div-table-row">
+        <tr ng-repeat="p in r.topPredicted">
+          <td class="div-table-col"><a ng-click="mc.chart(p.ticker)"
+                                       style="text-decoration: none; color: antiquewhite">{{p.ticker}}</a>
+            (<a ng-href="https://screener.fidelity.com/ftgw/etf/gotoCL/snapshot/advancedChart.jhtml?symbols={{p.ticker}}"
+                style="text-decoration: none; color: antiquewhite" target="_blank">FID</a>)
+          </td>
+          <td class="div-table-col">{{p.tickerLastUpdated.seconds * 1000 | date: 'MM/dd HH:mm:ss'}}</td>
+          <td class="div-table-col">{{p.predicted | number :4}}</td>
+          <td class="div-table-col" ng-class="{green: p.actual > '1.001'}">{{p.actual| number :4}} ({{p.actualRank}})</td>
+          <td class="div-table-col">{{p.endPriceTwo| number :3}}</td>
+          <td class="div-table-col">{{p.endPriceOne| number :3}}</td>
+        </tr>
+        </tbody>
+      </table>
+      <table class="div-table" style="border: 2px solid antiquewhite; float:left; margin: 0.5em 1em;">
+        <thead class="div-table-row-header">
+        <tr>
+          <th class="div-table-col">Ticker</th>
+          <th class="div-table-col">Updated</th>
+          <th class="div-table-col">Predicted</th>
+          <th class="div-table-col">Actual</th>
+          <th class="div-table-col">End Price (Prev)</th>
+          <th class="div-table-col">End Price (Curr)</th>
+        </tr>
+        </thead>
+        <tbody class="div-table-row">
+        <tr class="div-table-row" ng-repeat="p in r.topActual">
+          <td class="div-table-col"><a ng-click="mc.chart(p.ticker)"
+                                       style="text-decoration: none; color: antiquewhite">{{p.ticker}}</a>
+            (<a ng-href="https://screener.fidelity.com/ftgw/etf/gotoCL/snapshot/advancedChart.jhtml?symbols={{p.ticker}}"
+                style="text-decoration: none; color: antiquewhite" target="_blank">FID</a>)
+          </td>
+          <td class="div-table-col">{{p.tickerLastUpdated.seconds * 1000 | date: 'MM/dd HH:mm:ss'}}</td>
+          <td class="div-table-col">{{p.predicted| number :4}} ({{p.predictedRank}})</td>
+          <td class="div-table-col">{{p.actual| number :4}}</td>
+          <td class="div-table-col">{{p.endPriceTwo| number :3}}</td>
+          <td class="div-table-col">{{p.endPriceOne| number :3}}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div style="font-size: 1.2em; font-weight: bold;">Total ROI : {{ann.totalRoi| number :4}} : {{ann.maxRoi| number :4}}</div>
+</div>

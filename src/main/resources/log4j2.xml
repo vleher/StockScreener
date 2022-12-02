@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+  <Appenders>
+    <Console name="LogToConsole" target="SYSTEM_OUT">
+      <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level (%C{3}:%L) - %msg%n"/>
+    </Console>
+    <RollingFile fileName="logs/stockapplication.log" filePattern="logs/stockapplication-%d{yyyy-MM-dd:hh:mm}.log" name="LogToFile">
+      <DefaultRolloverStrategy max="3"/>
+      <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level (%C{3}:%L) - %msg%n"/>
+      <Policies>
+        <SizeBasedTriggeringPolicy size="500 MB"/>
+      </Policies>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Logger additivity="false" level="error" name="com.dydabo.blackbox">
+      <AppenderRef ref="LogToConsole"/>
+      <AppenderRef ref="LogToFile"/>
+    </Logger>
+    <Logger additivity="false" level="info" name="com.lostsaloon.ann">
+      <AppenderRef ref="LogToConsole"/>
+      <AppenderRef ref="LogToFile"/>
+    </Logger>
+
+    <Logger additivity="false" level="info" name="com.lostsaloon.stock.jobs.fetch">
+      <AppenderRef ref="LogToConsole"/>
+      <AppenderRef ref="LogToFile"/>
+    </Logger>
+    <Logger additivity="false" level="info" name="com.lostsaloon.stock.provider">
+      <AppenderRef ref="LogToConsole"/>
+      <AppenderRef ref="LogToFile"/>
+    </Logger>
+
+    <Logger additivity="false" level="info" name="com.lostsaloon.stock">
+      <AppenderRef ref="LogToConsole"/>
+      <AppenderRef ref="LogToFile"/>
+    </Logger>
+    <Root level="error">
+      <AppenderRef ref="LogToConsole"/>
+      <AppenderRef ref="LogToFile"/>
+    </Root>
+  </Loggers>
+</Configuration>

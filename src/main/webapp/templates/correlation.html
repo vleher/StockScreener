@@ -1,0 +1,186 @@
+<!--
+  ~  Copyright 2020 viswadas leher <vleher@gmail.com>.
+  ~
+  ~  Licensed under the Apache License, Version 2.0 (the "License");
+  ~  you may not use this file except in compliance with the License.
+  ~  You may obtain a copy of the License at
+  ~
+  ~       http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~  Unless required by applicable law or agreed to in writing, software
+  ~  distributed under the License is distributed on an "AS IS" BASIS,
+  ~  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~  See the License for the specific language governing permissions and
+  ~  limitations under the License.
+  ~
+  -->
+
+<div ng-controller="PredictionController as pc" style="float:left;width: 100%;">
+  <div style="margin: 2em 3em; float:left; clear: both;">
+    <span class="sa-chart-header">MAE: </span>
+    <span class="sa-chart-field">P:{{pc.predictions.maeAverage.PREVIOUS_DAY | number :2}}%</span>
+    <span class="sa-chart-field"
+          ng-class="{green: pc.predictions.maeAverage.CORRELATION < pc.predictions.maeAverage.PREVIOUS_DAY}">C1
+      :{{pc.predictions.maeAverage.CORRELATION | number :2}}%</span>
+    <span class="sa-chart-field"
+          ng-class="{green: pc.predictions.maeAverage.CORRELATION2 < pc.predictions.maeAverage.PREVIOUS_DAY}">C2
+      :{{pc.predictions.maeAverage.CORRELATION2 | number :2}}%</span>
+    <span class="sa-chart-field"
+          ng-class="{green: pc.predictions.maeAverage.CORRELATION3 < pc.predictions.maeAverage.PREVIOUS_DAY}">C3
+      :{{pc.predictions.maeAverage.CORRELATION3 | number :2}}%</span>
+
+    <span class="sa-chart-header">MSE: </span>
+    <span class="sa-chart-field">P:{{pc.predictions.mseAverage.PREVIOUS_DAY | number :2}}%</span>
+    <span class="sa-chart-field"
+          ng-class="{green: pc.predictions.mseAverage.CORRELATION < pc.predictions.mseAverage.PREVIOUS_DAY}">C1
+      :{{pc.predictions.mseAverage.CORRELATION | number :2}}
+      %</span>
+    <span class="sa-chart-field"
+          ng-class="{green: pc.predictions.mseAverage.CORRELATION2 < pc.predictions.mseAverage.PREVIOUS_DAY}">C2
+      :{{pc.predictions.mseAverage.CORRELATION2 | number :2}}
+      %</span>
+    <span class="sa-chart-field"
+          ng-class="{green: pc.predictions.mseAverage.CORRELATION3 < pc.predictions.mseAverage.PREVIOUS_DAY}">C3
+      :{{pc.predictions.mseAverage.CORRELATION3 | number :2}}
+      %</span>
+
+    <span class="sa-chart-header">CUE: </span>
+    <span class="sa-chart-field">P:{{pc.predictions.cueAverage.PREVIOUS_DAY | number :2}}%</span>
+    <span class="sa-chart-field"
+          ng-class="{green: pc.predictions.cueAverage.CORRELATION > pc.predictions.cueAverage.PREVIOUS_DAY}">C1
+      :{{pc.predictions.cueAverage.CORRELATION | number :2}}
+      %</span>
+    <span class="sa-chart-field"
+          ng-class="{green: pc.predictions.cueAverage.CORRELATION2 > pc.predictions.cueAverage.PREVIOUS_DAY}">C2
+      :{{pc.predictions.cueAverage.CORRELATION2 | number :2}}
+      %</span>
+    <span class="sa-chart-field"
+          ng-class="{green: pc.predictions.cueAverage.CORRELATION3 > pc.predictions.cueAverage.PREVIOUS_DAY}">C3
+      :{{pc.predictions.cueAverage.CORRELATION3 | number :2}}
+      %</span>
+
+    <span class="sa-chart-header">Days: </span>
+    <span class="sa-chart-field">P:{{pc.predictions.daysAboveAverage.PREVIOUS_DAY | number :2}}%</span>
+    <span class="sa-chart-field"
+          ng-class="{green: pc.predictions.daysAboveAverage.CORRELATION > pc.predictions.daysAboveAverage.PREVIOUS_DAY}">C1
+      :{{pc.predictions.daysAboveAverage.CORRELATION | number :2}}%</span>
+    <span class="sa-chart-field"
+          ng-class="{green: pc.predictions.daysAboveAverage.CORRELATION2 > pc.predictions.daysAboveAverage.PREVIOUS_DAY}">C2:
+      {{pc.predictions.daysAboveAverage.CORRELATION2 | number :2}}%</span>
+    <span class="sa-chart-field"
+          ng-class="{green: pc.predictions.daysAboveAverage.CORRELATION3 > pc.predictions.daysAboveAverage.PREVIOUS_DAY}">C3
+      :{{pc.predictions.daysAboveAverage.CORRELATION3 | number :2}}%</span>
+  </div>
+
+  <div ng-repeat="p in pc.predictions.predictionCharts" style="float:left; clear:both;margin: 1em 1em;">
+    <div ng-controller="MenuController as mc">
+      <span class="sa-chart-symbol">{{$index + 1}}. <a ng-click="mc.chart(p.symbol)"
+                                                       style="text-decoration: none; color: antiquewhite">{{p.symbol}}</a>
+        (<a ng-href="https://screener.fidelity.com/ftgw/etf/gotoCL/snapshot/advancedChart.jhtml?symbols={{p.symbol}}"
+            style="text-decoration: none; color: antiquewhite" target="_blank">FID</a>)
+      </span>
+      <span>({{p.generatedTime.seconds * 1000 | date: 'MM/dd/yyyy HH:mm:ss'}})</span>
+    </div>
+    <div style="width: 100%">
+      <div style="width: 1400px; float: left">
+        <canvas chart-colors="pc.colors" chart-data="p.data"
+                chart-dataset-override="pc.datasetOverride" chart-labels="p.labels"
+                chart-options="pc.options" chart-series="['Actual','Previous','Corr 1','Corr 2', 'Corr 3']"
+                class="chart chart-line" height="300"
+                width="1400"></canvas>
+      </div>
+      <div style="float: left">
+        <table style="float:left; margin-left: 1em; margin-top: 2em">
+          <tr>
+            <td></td>
+            <th scope="col">Previous</th>
+            <th scope="col">Corr 1</th>
+            <th scope="col">Corr 2</th>
+            <th scope="col">Corr 3</th>
+          </tr>
+          <tr>
+            <th scope="row">MAE</th>
+            <td>{{p.mae.PREVIOUS_DAY | number :2}}%</td>
+            <td>
+          <span class="sa-chart-field"
+                ng-class="{green: p.mae.CORRELATION < p.mae.PREVIOUS_DAY}">{{p.mae.CORRELATION | number :2}}%</span>
+            </td>
+            <td>
+          <span class="sa-chart-field"
+                ng-class="{green: p.mae.CORRELATION2 < p.mae.PREVIOUS_DAY}">{{p.mae.CORRELATION2 | number :2}}%</span>
+            </td>
+            <td>
+          <span class="sa-chart-field"
+                ng-class="{green: p.mae.CORRELATION3 < p.mae.PREVIOUS_DAY}">{{p.mae.CORRELATION3 | number :2}}%</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">MSE</th>
+            <td>{{p.mse.PREVIOUS_DAY | number :2}}%</td>
+            <td>
+          <span class="sa-chart-field"
+                ng-class="{green: p.mse.CORRELATION < p.mse.PREVIOUS_DAY}">{{p.mse.CORRELATION | number :2}}%</span>
+            </td>
+            <td>
+          <span class="sa-chart-field"
+                ng-class="{green: p.mse.CORRELATION2 < p.mse.PREVIOUS_DAY}">{{p.mse.CORRELATION2 | number :2}}%</span>
+            </td>
+            <td>
+          <span class="sa-chart-field"
+                ng-class="{green: p.mse.CORRELATION3 < p.mse.PREVIOUS_DAY}">{{p.mse.CORRELATION3 | number :2}}%</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">CUE</th>
+            <td>{{p.cue.PREVIOUS_DAY | number :2}}%</td>
+            <td>
+          <span class="sa-chart-field"
+                ng-class="{green: p.cue.CORRELATION > p.cue.PREVIOUS_DAY}">{{p.cue.CORRELATION | number :2}}%</span>
+            </td>
+            <td>
+          <span class="sa-chart-field"
+                ng-class="{green: p.cue.CORRELATION2 > p.cue.PREVIOUS_DAY}">{{p.cue.CORRELATION2 | number :2}}%</span>
+            </td>
+            <td>
+          <span class="sa-chart-field"
+                ng-class="{green: p.cue.CORRELATION3 > p.cue.PREVIOUS_DAY}">{{p.cue.CORRELATION3 | number :2}}%</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Days</th>
+            <td>{{p.daysAbove.PREVIOUS_DAY | number :2}}%</td>
+            <td>
+          <span class="sa-chart-field"
+                ng-class="{green: p.daysAbove.CORRELATION > p.daysAbove.PREVIOUS_DAY}">{{p.daysAbove.CORRELATION | number :2}}
+            %</span>
+            </td>
+            <td>
+          <span class="sa-chart-field"
+                ng-class="{green: p.daysAbove.CORRELATION2 > p.daysAbove.PREVIOUS_DAY}">{{p.daysAbove.CORRELATION2 | number :2}}
+            %</span>
+            </td>
+            <td>
+          <span class="sa-chart-field"
+                ng-class="{green: p.daysAbove.CORRELATION3 > p.daysAbove.PREVIOUS_DAY}">{{p.daysAbove.CORRELATION3 | number :2}}
+            %</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ROI ($100)</th>
+            <td><span class="sa-chart-field">${{p.dollarReturn.PREVIOUS_DAY | number :2}}</span></td>
+            <td><span class="sa-chart-field">${{p.dollarReturn.CORRELATION | number :2}}</span></td>
+            <td><span class="sa-chart-field">${{p.dollarReturn.CORRELATION2 | number :2}}</span></td>
+            <td><span class="sa-chart-field">${{p.dollarReturn.CORRELATION3 | number :2}}</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Invest</th>
+            <td><span class="sa-chart-field">${{p.amountToInvest.PREVIOUS_DAY | number :2}}</span></td>
+            <td><span class="sa-chart-field">${{p.amountToInvest.CORRELATION | number :2}}</span></td>
+            <td><span class="sa-chart-field">${{p.amountToInvest.CORRELATION2 | number :2}}</span></td>
+            <td><span class="sa-chart-field">${{p.amountToInvest.CORRELATION3 | number :2}}</span></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

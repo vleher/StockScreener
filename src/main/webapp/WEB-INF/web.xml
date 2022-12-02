@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+  xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+  <listener>
+    <listener-class>com.lostsaloon.stock.servlets.BackGroundEventManager</listener-class>
+  </listener>
+  <servlet>
+    <servlet-class>com.lostsaloon.stock.servlets.LoadUpdateDataServlet</servlet-class>
+    <servlet-name>LoadUpdateDataServlet</servlet-name>
+  </servlet>
+  <servlet>
+    <servlet-class>com.lostsaloon.stock.servlets.PredictionServlet</servlet-class>
+    <servlet-name>PredictionServlet</servlet-name>
+  </servlet>
+  <servlet>
+    <servlet-class>com.lostsaloon.stock.servlets.MetricsServlet</servlet-class>
+    <servlet-name>MetricsServlet</servlet-name>
+  </servlet>
+  <servlet>
+    <servlet-class>com.lostsaloon.stock.servlets.ANNResultServlet</servlet-class>
+    <servlet-name>ANNResultServlet</servlet-name>
+  </servlet>
+  <servlet>
+    <servlet-class>com.lostsaloon.stock.servlets.TickerChartServlet</servlet-class>
+    <servlet-name>TickerChartServlet</servlet-name>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>LoadUpdateDataServlet</servlet-name>
+    <url-pattern>/update/*</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>PredictionServlet</servlet-name>
+    <url-pattern>/predict/*</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>MetricsServlet</servlet-name>
+    <url-pattern>/metrics/*</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>ANNResultServlet</servlet-name>
+    <url-pattern>/ann/*</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>TickerChartServlet</servlet-name>
+    <url-pattern>/ticker/*</url-pattern>
+  </servlet-mapping>
+</web-app>

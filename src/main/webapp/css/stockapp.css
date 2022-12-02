@@ -1,0 +1,119 @@
+/*
+ *  Copyright 2020 viswadas leher <vleher@gmail.com>.
+ *
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at
+ *
+ *       http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ *
+ */
+
+body {
+    background-color: black;
+    color: lightgray;
+}
+
+.grid {
+    width: 500px;
+}
+
+.menu {
+    float: left;
+    height: 1em;
+    width: 100%;
+    margin: 2em;
+}
+
+.menu button {
+    float: left;
+    clear: none;
+    background: #3498db;
+    width: 180px;
+    padding: 4px 0;
+    margin: 0 1em;
+
+    border-radius: 5px;
+    font-family: 'Roboto';
+    text-align: center;
+    text-transform: uppercase;
+    color: #FFF;
+    user-select: none;
+
+    border: none;
+}
+
+.div-table {
+    display: table;
+    table-layout: auto;
+    width: auto;
+    background-color: #000000;
+    border-spacing: 5px; /*cellspacing:poor IE support for  this*/
+}
+
+.div-table-row {
+    display: table-row;
+    width: auto;
+    height: auto;
+    clear: both;
+}
+
+.div-table-row-header {
+    display: table-row;
+    width: auto;
+    height: auto;
+    clear: both;
+    background-color: #222222;
+    font-weight: bold;
+}
+
+.div-table-col {
+    float: left; /*fix for  buggy browsers*/
+    display: table-column;
+    width: auto;
+    height: auto;
+    min-width: 9em;
+    min-height: 2em;
+    padding: 0 0.51em;
+}
+
+.green {
+    color: darkgreen;
+    font-weight: bolder;
+}
+
+.salink {
+    text-decoration: none;
+}
+
+.sa-chart-field {
+    font-size: 1em;
+    margin: 0 0.1em;
+}
+
+.sa-chart-symbol {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.sa-chart-header {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-left: 1em;
+}
+
+table, th, td {
+    border: 1px solid whitesmoke;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 4px;
+    text-align: left;
+}
